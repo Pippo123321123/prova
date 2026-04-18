@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Binary Payment Schemes: Moral Hazard and Loss Aversion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────────────────── -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-accent">AER</span>
+      <span class="logo-year">2010</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero"       class="nav-link active" data-section="hero">Overview</a></li>
+      <li><a href="#puzzle"     class="nav-link" data-section="puzzle">The Puzzle</a></li>
+      <li><a href="#model"      class="nav-link" data-section="model">The Model</a></li>
+      <li><a href="#results"    class="nav-link" data-section="results">Main Results</a></li>
+      <li><a href="#impl"       class="nav-link" data-section="impl">Impl. Problems</a></li>
+      <li><a href="#literature" class="nav-link" data-section="literature">Literature</a></li>
+      <li><a href="#conclusion" class="nav-link" data-section="conclusion">Conclusion</a></li>
+    </ul>
+    <div class="sidebar-journal">
+      <span>American Economic Review</span>
+      <span>Vol. 100, No. 5 · pp. 2451–2477</span>
+    </div>
+  </nav>
+
+  <!-- Mobile top bar -->
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <span class="mobile-title">Herweg, Müller &amp; Weinschenk (2010)</span>
+  </header>
+
+  <!-- ─── MAIN CONTENT ─────────────────────────────────────── -->
+  <main class="content">
+
+    <!-- ── HERO ─────────────────────────────────────────────── -->
+    <section class="section hero-section" id="hero">
+      <div class="hero-grid">
+        <div class="hero-badge">American Economic Review · December 2010</div>
+        <h1 class="hero-title">
+          Binary Payment<br />
+          <em>Schemes</em>
+        </h1>
+        <h2 class="hero-subtitle">Moral Hazard and Loss Aversion</h2>
+
+        <div class="authors-row">
+          <div class="author-card">
+            <span class="author-name">Fabian Herweg</span>
+            <span class="author-affil">University of Bonn</span>
+          </div>
+          <div class="author-sep">·</div>
+          <div class="author-card">
+            <span class="author-name">Daniel Müller</span>
+            <span class="author-affil">Bonn Graduate School</span>
+          </div>
+          <div class="author-sep">·</div>
+          <div class="author-card">
+            <span class="author-name">Philipp Weinschenk</span>
+            <span class="author-affil">MPI Bonn</span>
+          </div>
+        </div>
+
+        <div class="abstract-block">
+          <div class="abstract-label">Abstract</div>
+          <p class="abstract-text">
+            We modify the principal-agent model with moral hazard by assuming that the agent is
+            <strong>expectation-based loss averse</strong> according to Kőszegi and Rabin (2006, 2007).
+            The optimal contract is a <strong>binary payment scheme</strong> even for a rich performance
+            measure, where standard preferences predict a fully contingent contract. The logic is that,
+            due to the stochastic reference point, increasing the number of different wages reduces the
+            agent's expected utility without providing strong additional incentives. Moreover, for
+            diminutive occurrence probabilities for all signals the agent is rewarded with the fixed
+            bonus if his performance exceeds a certain threshold.
+          </p>
+        </div>
+
+        <div class="jel-row">
+          <span class="jel-label">JEL Codes</span>
+          <span class="jel-code">D82</span>
+          <span class="jel-code">D86</span>
+          <span class="jel-code">J41</span>
+          <span class="jel-code">M52</span>
+          <span class="jel-code">M12</span>
+        </div>
+
+        <div class="key-claim">
+          <div class="key-claim-icon">⟳</div>
+          <p>Loss aversion provides a <em>psychological foundation</em> for why lump-sum bonus contracts
+            dominate real-world compensation — despite being theoretically suboptimal under standard risk
+            aversion.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── THE PUZZLE ────────────────────────────────────────── -->
+    <section class="section" id="puzzle">
+      <div class="section-header">
+        <div class="section-number">01</div>
+        <h2 class="section-title">The Central Puzzle</h2>
+      </div>
+
+      <blockquote class="epigraph">
+        "If contractual form matters so much, why do we observe such a prevalence of fairly simple
+        contracts?"
+        <cite>— Bernard Salanié (2003, p. 474)</cite>
+      </blockquote>
+
+      <div class="two-col">
+        <div class="col-card">
+          <h3 class="card-title">What Theory Predicts</h3>
+          <p>Standard principal-agent theory with risk-averse agents (Holmström 1979) predicts a
+            <strong>fully contingent contract</strong>: each signal realization should be rewarded with
+            a strictly different wage, calibrated to its likelihood ratio. The richer the signal space,
+            the more complex the optimal contract.</p>
+        </div>
+        <div class="col-card">
+          <h3 class="card-title">What We Observe</h3>
+          <p>Real-world compensation is dominated by <strong>lump-sum bonus contracts</strong>: a base
+            wage plus a single bonus triggered when performance crosses a threshold (a sales quota).
+            Steenburgh (2008) documents that sales-force compensation relies primarily on exactly this
+            structure across a wide range of industries.</p>
+        </div>
+      </div>
+
+      <div class="tension-bar">
+        <div class="tension-side tension-theory">
+          <span class="tension-label">Theory</span>
+          <span class="tension-value">Full Contingency</span>
+          <span class="tension-sub">w<sub>1</sub> &lt; w<sub>2</sub> &lt; ··· &lt; w<sub>S</sub></span>
+        </div>
+        <div class="tension-vs">⟺</div>
+        <div class="tension-side tension-practice">
+          <span class="tension-label">Practice</span>
+          <span class="tension-value">Binary Bonus</span>
+          <span class="tension-sub">w<sub>L</sub> or w<sub>H</sub> = w<sub>L</sub> + b</span>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-title">The Misbehavior Problem</div>
+        <p>Oyer (1998) shows that annual sales quotas create perverse incentives: salespeople
+          manipulate the <em>timing and pricing</em> of transactions to maximize their personal bonus
+          rather than firm profits. This raises an even sharper question — given these well-documented
+          costs, what <strong>benefit</strong> of binary schemes outweighs them?</p>
+      </div>
+
+      <div class="arrow-down">↓</div>
+      <div class="puzzle-answer">
+        <strong>This paper's answer:</strong> Expectation-based loss aversion introduces an
+        <em>endogenous complexity cost</em> into contracting. Specifying many wages makes the agent
+        psychologically worse off, demanding higher average pay to compensate.
+      </div>
+    </section>
+
+    <!-- ── THE MODEL ─────────────────────────────────────────── -->
+    <section class="section" id="model">
+      <div class="section-header">
+        <div class="section-number">02</div>
+        <h2 class="section-title">The Model</h2>
+      </div>
+
+      <h3 class="subsection-title">Setting & Timing</h3>
+      <div class="timing-flow">
+        <div class="timing-step">
+          <div class="step-num">i</div>
+          <div class="step-text">Principal makes <strong>take-it-or-leave-it</strong> contract offer (w<sub>s</sub>)<sub>s∈Ω</sub></div>
+        </div>
+        <div class="timing-arrow">→</div>
+        <div class="timing-step">
+          <div class="step-num">ii</div>
+          <div class="step-text">Agent <strong>accepts or rejects</strong>; if rejected, both receive reservation payoffs</div>
+        </div>
+        <div class="timing-arrow">→</div>
+        <div class="timing-step">
+          <div class="step-num">iii</div>
+          <div class="step-text">Agent chooses <strong>action a</strong> and forms rational expectations → reference point</div>
+        </div>
+        <div class="timing-arrow">→</div>
+        <div class="timing-step">
+          <div class="step-num">iv</div>
+          <div class="step-text">Signal realized; <strong>wages paid</strong> according to contract</div>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Primitives</h3>
+      <div class="primitives-grid">
+        <div class="prim-item">
+          <div class="prim-sym">a ∈ [0,1]</div>
+          <div class="prim-desc">Agent's effort = probability that principal receives benefit B &gt; 0</div>
+        </div>
+        <div class="prim-item">
+          <div class="prim-sym">π = aB − E[W]</div>
+          <div class="prim-desc">Principal's expected net benefit (risk &amp; loss neutral)</div>
+        </div>
+        <div class="prim-item">
+          <div class="prim-sym">s ∈ Ω = {1,…,S}</div>
+          <div class="prim-desc">Contractible performance signals (S ≥ 2)</div>
+        </div>
+        <div class="prim-item">
+          <div class="prim-sym">γ<sub>s</sub><sup>H</sup>, γ<sub>s</sub><sup>L</sup></div>
+          <div class="prim-desc">Prob. of signal s conditional on B realized / not realized</div>
+        </div>
+        <div class="prim-item">
+          <div class="prim-sym">λ ≥ 1</div>
+          <div class="prim-desc">Loss aversion parameter (λ = 1: standard; λ &gt; 1: losses loom larger)</div>
+        </div>
+        <div class="prim-item">
+          <div class="prim-sym">u(W), c(a)</div>
+          <div class="prim-desc">Intrinsic utility (concave, increasing) and effort disutility (convex)</div>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Reference-Dependent Preferences (Kőszegi-Rabin)</h3>
+      <div class="formula-block">
+        <div class="formula-label">Overall Utility</div>
+        <div class="formula-body">
+          v(x | r) = Σ<sub>k</sub> m<sub>k</sub>(x<sub>k</sub>) + Σ<sub>k</sub> μ(m<sub>k</sub>(x<sub>k</sub>) − m<sub>k</sub>(r<sub>k</sub>))
+        </div>
+        <div class="formula-note">Consumption utility + Gain-Loss utility</div>
+      </div>
+
+      <div class="formula-block">
+        <div class="formula-label">Piecewise-Linear Gain-Loss Function</div>
+        <div class="formula-body">
+          μ(m) = <span class="formula-case">m &nbsp;&nbsp;&nbsp; if m ≥ 0 (gain)</span><br/>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="formula-case accent-red">λm &nbsp; if m &lt; 0 (loss)</span>
+        </div>
+        <div class="formula-note">Losses weighted λ times more than equally-sized gains</div>
+      </div>
+
+      <div class="kr-concept">
+        <h4 class="kr-title">Choice-Acclimating Personal Equilibrium (CPE)</h4>
+        <p>The agent's <strong>reference point is determined by rational expectations</strong> formed at
+          the moment of choosing action <em>a</em>. The agent compares the actual wage received pairwise
+          against every wage he could have received, weighting each comparison by the probability of
+          that alternative outcome. This creates <em>mixed feelings</em> — a key distinction from
+          earlier models.</p>
+        <div class="kr-formula">
+          <span class="kr-eq">EU(a) = Σ γ<sub>s</sub>(a) u<sub>s</sub> − (λ−1) Σ<sub>s</sub> Σ<sub>{τ|u<sub>τ</sub>&gt;u<sub>s</sub>}</sub> γ<sub>τ</sub>(a) γ<sub>s</sub>(a) (u<sub>τ</sub>−u<sub>s</sub>) − c(a)</span>
+        </div>
+        <p class="kr-note">The negative middle term is the <strong>"loss premium"</strong> — the expected utility cost of wage
+          differentiation. It vanishes when all wages are equal and grows with the number of distinct
+          wage levels.</p>
+      </div>
+
+      <h3 class="subsection-title">Technical Assumptions</h3>
+      <div class="assumptions-grid">
+        <div class="assumption-card">
+          <div class="assumption-tag">A1</div>
+          <div class="assumption-name">Signal Structure</div>
+          <p>All signals are informative (γ<sub>s</sub><sup>H</sup>/γ<sub>s</sub><sup>L</sup> ≠ 1), have full support, and have distinct likelihood ratios — so signals can be unambiguously ranked.</p>
+        </div>
+        <div class="assumption-card">
+          <div class="assumption-tag">A2</div>
+          <div class="assumption-name">No Dominance of Loss Aversion</div>
+          <p><strong>λ ≤ 2</strong>: gain-loss utility does not outweigh intrinsic utility. Guarantees interior actions are incentive compatible. Relaxed in Section IV.</p>
+        </div>
+        <div class="assumption-card">
+          <div class="assumption-tag">A3</div>
+          <div class="assumption-name">Convex Marginal Cost</div>
+          <p><strong>c‴(a) ≥ 0</strong>: sufficient condition for validity of the first-order approach in the presence of loss aversion.</p>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Principal's Problem</h3>
+      <div class="program-block">
+        <div class="program-label">Cost Minimization Program</div>
+        <div class="program-body">
+          <div class="prog-line"><span class="prog-keyword">min</span><sub>u₁,…,u<sub>S</sub></sub> Σ<sub>s∈Ω</sub> γ<sub>s</sub>(a) h(u<sub>s</sub>)</div>
+          <div class="prog-line"><span class="prog-keyword">s.t.</span> (IR) &nbsp; EU(a) ≥ ū</div>
+          <div class="prog-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(IC) &nbsp; a ∈ arg max EU(a)</div>
+        </div>
+        <div class="program-note">where h(·) = u⁻¹(·) is the monetary cost of delivering utility u<sub>s</sub> to the agent.</div>
+      </div>
+
+      <div class="loss-premium-explainer">
+        <h4>The Loss Premium — Key Concept</h4>
+        <p>Decomposing the individual rationality constraint reveals:</p>
+        <div class="lp-formula">
+          ρ<sub>s</sub>(γ, λ, a) := (λ−1) [Σ<sub>τ≥s</sub> γ<sub>τ</sub>(a)] [Σ<sub>t&lt;s</sub> γ<sub>t</sub>(a)]
+        </div>
+        <p>With probability [Σ<sub>τ≥s</sub> γ<sub>τ</sub>] × [Σ<sub>t&lt;s</sub> γ<sub>t</sub>] the agent experiences a
+          loss of size λb<sub>s</sub> — but the same probability of a gain of only b<sub>s</sub>.
+          Net expected disutility = <strong>b′ρ(γ,λ,a)</strong> (the loss premium).</p>
+        <div class="lp-insight">
+          ↳ Each additional distinct wage adds a negative term to the loss premium, reducing
+          the agent's willingness to accept — requiring higher average pay.
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MAIN RESULTS ──────────────────────────────────────── -->
+    <section class="section" id="results">
+      <div class="section-header">
+        <div class="section-number">03</div>
+        <h2 class="section-title">Main Results</h2>
+      </div>
+
+      <!-- BENCHMARK -->
+      <h3 class="subsection-title">A. Benchmark: Pure Risk Aversion (λ = 1)</h3>
+
+      <div class="proposition-card benchmark">
+        <div class="prop-header">
+          <span class="prop-number">Proposition 1</span>
+          <span class="prop-attribution">Holmström (1979)</span>
+        </div>
+        <div class="prop-statement">
+          Suppose (A1) holds, h″(·) &gt; 0, and λ = 1. Then the second-best optimal contract
+          has <strong>u<sub>s</sub>* ≠ u<sub>τ</sub>*</strong> for all s ≠ τ, and
+          <strong>u<sub>s</sub>* &gt; u<sub>τ</sub>*</strong> iff γ<sub>s</sub><sup>H</sup>/γ<sub>s</sub><sup>L</sup>
+          &gt; γ<sub>τ</sub><sup>H</sup>/γ<sub>τ</sub><sup>L</sup>.
+        </div>
+        <div class="prop-intuition">
+          <span class="pi-label">Intuition:</span> Signals with higher likelihood ratios are stronger
+          indicators of high effort → rewarded strictly higher. Result: a fully differentiated,
+          complex contract. This is the <em>standard prediction our paper overturns</em>.
+        </div>
+      </div>
+
+      <!-- PURE LOSS AVERSION -->
+      <h3 class="subsection-title">B. Pure Loss Aversion (h″(·) = 0, λ &gt; 1)</h3>
+      <p class="subsec-intro">With linear intrinsic utility, the principal's problem reduces to
+        <strong>Program ML</strong>: minimize the agent's loss premium b′ρ(γ,λ,a) subject to the
+        incentive constraint b′β(γ,λ,a) = c′(a). This is a linear program → corner solution.</p>
+
+      <div class="proposition-card main">
+        <div class="prop-header">
+          <span class="prop-number">Proposition 2</span>
+          <span class="prop-tag">Main Result</span>
+        </div>
+        <div class="prop-statement">
+          Suppose (A1)–(A3) hold, h″(·) = 0 and λ &gt; 1. The second-best optimal incentive
+          scheme is generically a <strong>bonus contract</strong>: u<sub>s</sub>* = u<sub>H</sub>*
+          for s ∈ Ω* ⊂ Ω and u<sub>s</sub>* = u<sub>L</sub>* for s ∈ Ω\Ω*, where
+          u<sub>H</sub>* &gt; u<sub>L</sub>*.
+        </div>
+        <div class="prop-intuition">
+          <span class="pi-label">Proof logic:</span> Program ML is linear → optimum is at an extreme
+          point of the constraint set → generically exactly one b<sub>s</sub> &gt; 0, all others zero.
+          A single nonzero bonus entry means only two distinct wages.
+        </div>
+        <div class="prop-why">
+          <strong>Why?</strong> Each additional wage tier creates a new "comparison" for the agent: earning
+          w<sub>s</sub> feels like a loss against w<sub>τ</sub> &gt; w<sub>s</sub>. These anticipated
+          losses reduce expected utility → the agent demands a higher average wage. The principal avoids
+          this by lumping wages together. With only two wages, comparisons are binary: either you got
+          the bonus or you didn't.
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Structure of the Optimal Bonus Set Ω*</h3>
+
+      <div class="proposition-card secondary">
+        <div class="prop-header">
+          <span class="prop-number">Proposition 3</span>
+          <span class="prop-tag">Shape of Ω*</span>
+        </div>
+        <div class="prop-statement">
+          Let Ω<sup>+</sup> = {s ∈ Ω | γ<sub>s</sub><sup>H</sup> − γ<sub>s</sub><sup>L</sup> &gt; 0}
+          (the "good signals"). The optimal bonus set Ω* satisfies either:
+        </div>
+        <div class="two-cases">
+          <div class="case-box">
+            <div class="case-label">Case (i) — Exclusive Good Signals</div>
+            <div class="case-content">Ω* ⊆ Ω<sup>+</sup></div>
+            <p>Bonus paid only for good signals (possibly not all). Occurs when
+              P* &lt; P̄(λ).</p>
+          </div>
+          <div class="case-box">
+            <div class="case-label">Case (ii) — Inclusive</div>
+            <div class="case-content">Ω<sup>+</sup> ⊆ Ω*</div>
+            <p>All good signals rewarded, plus possibly some bad signals too.
+              Occurs when P* ≥ P̄(λ).</p>
+          </div>
+        </div>
+        <div class="prop-intuition">
+          <span class="pi-label">Logic:</span> The principal balances two goals: (a) maximizing the
+          informational content of the bonus trigger, and (b) making the bonus event either very
+          likely or very unlikely to minimize the probability of the agent incurring a loss.
+          These can require paying the bonus even for bad signals.
+        </div>
+      </div>
+
+      <div class="proposition-card secondary">
+        <div class="prop-header">
+          <span class="prop-number">Proposition 4</span>
+          <span class="prop-tag">Likelihood Ratio Ordering</span>
+        </div>
+        <div class="prop-statement">
+          Suppose κ := max<sub>s,t</sub> |γ<sub>s</sub>(a) − γ<sub>t</sub>(a)| is sufficiently small.
+          Then there exists K such that:
+          <div class="key-formula">Ω* = {s ∈ Ω | γ<sub>s</sub><sup>H</sup>/γ<sub>s</sub><sup>L</sup> ≥ K}</div>
+        </div>
+        <div class="prop-intuition">
+          <span class="pi-label">Interpretation:</span> Signals are ordered by likelihood ratio and the
+          agent receives the bonus for all signals above a cutoff. <em>Exactly like a sales quota</em>:
+          bonus paid iff actual sales ≥ quota. Provides the theoretical foundation for one of the
+          most common real-world contracts.
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Comparative Statics in λ</h3>
+
+      <div class="proposition-card secondary">
+        <div class="prop-header">
+          <span class="prop-number">Proposition 5</span>
+          <span class="prop-tag">Effect of Loss Aversion Degree</span>
+        </div>
+        <div class="two-parts">
+          <div class="part-box">
+            <div class="part-num">(i)</div>
+            <p>The <strong>minimum cost of implementation strictly increases in λ</strong>. A more
+              loss-averse agent is more expensive to incentivize.</p>
+          </div>
+          <div class="part-box">
+            <div class="part-num">(ii)</div>
+            <p>For a given bonus set, the <strong>wage spread decreases in λ if and only if
+              P &gt; 1/2</strong>. Higher loss aversion can allow lower-powered incentives.</p>
+          </div>
+        </div>
+        <div class="prop-intuition">
+          <span class="pi-label">Logic for (ii):</span> When P &gt; 1/2 (bonus paid more than half the time),
+          an increase in effort <em>reduces</em> the loss probability γ(a)(1−γ(a)). A more loss-averse
+          agent weighs this benefit more heavily → chooses higher effort for a smaller bonus. But the
+          principal cannot profit from this: cost (i) still rises in λ because the loss premium rises.
+        </div>
+      </div>
+
+      <!-- GENERAL CASE -->
+      <h3 class="subsection-title">C. General Case: Risk Aversion + Loss Aversion</h3>
+
+      <div class="table-section">
+        <div class="table-title">Optimal Contract Structure — Numerical Example</div>
+        <div class="table-subtitle">Three signals (E: excellent, S: satisfactory, I: inadequate) · a = 1/2 · ū = 10<br/>
+          γ<sup>H</sup>: (5/10, 4/10, 1/10) · γ<sup>L</sup>: (1/10, 3/10, 6/10)</div>
+        <div class="table-wrapper">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>r \ λ</th>
+                <th>λ = 1.0</th>
+                <th>λ = 1.1</th>
+                <th>λ = 1.3</th>
+                <th>λ = 1.5</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-label">r = 1.5</td>
+                <td class="full-contract">w<sub>I</sub> &lt; w<sub>S</sub> &lt; w<sub>E</sub></td>
+                <td class="pooled-contract">w<sub>I</sub> &lt; w<sub>S</sub> = w<sub>E</sub></td>
+                <td class="pooled-contract">w<sub>I</sub> &lt; w<sub>S</sub> = w<sub>E</sub></td>
+                <td class="pooled-contract">w<sub>I</sub> &lt; w<sub>S</sub> = w<sub>E</sub></td>
+              </tr>
+              <tr>
+                <td class="row-label">r = 2</td>
+                <td class="full-contract">w<sub>I</sub> &lt; w<sub>S</sub> &lt; w<sub>E</sub></td>
+                <td class="full-contract">w<sub>I</sub> &lt; w<sub>S</sub> &lt; w<sub>E</sub></td>
+                <td class="pooled-contract">w<sub>I</sub> &lt; w<sub>S</sub> = w<sub>E</sub></td>
+                <td class="pooled-contract">w<sub>I</sub> &lt; w<sub>S</sub> = w<sub>E</sub></td>
+              </tr>
+              <tr>
+                <td class="row-label">r = 3</td>
+                <td class="full-contract">w<sub>I</sub> &lt; w<sub>S</sub> &lt; w<sub>E</sub></td>
+                <td class="full-contract">w<sub>I</sub> &lt; w<sub>S</sub> &lt; w<sub>E</sub></td>
+                <td class="pooled-contract">w<sub>I</sub> &lt; w<sub>S</sub> = w<sub>E</sub></td>
+                <td class="pooled-contract">w<sub>I</sub> &lt; w<sub>S</sub> = w<sub>E</sub></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-legend">
+          <span class="legend-full">■ Fully contingent (3 wages)</span>
+          <span class="legend-pooled">■ Binary bonus (2 wages — good signals pooled)</span>
+        </div>
+        <p class="table-reading">
+          Reading: ↑ risk aversion (higher r) → more likely to stay at full contract.
+          ↑ loss aversion (higher λ) → pooling becomes optimal at lower r. The two forces
+          are in tension: risk aversion pushes toward full differentiation, loss aversion pushes
+          toward binary pooling.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── IMPLEMENTATION PROBLEMS ───────────────────────────── -->
+    <section class="section" id="impl">
+      <div class="section-header">
+        <div class="section-number">04</div>
+        <h2 class="section-title">Implementation Problems &amp;<br/><em>Stochastic Contracts</em></h2>
+      </div>
+
+      <p class="section-intro">Section IV relaxes Assumption (A2) and examines <strong>high degrees of
+        loss aversion (λ &gt; 2)</strong> using a binary signal model for tractability.</p>
+
+      <div class="binary-setup">
+        <h3 class="subsection-title">Binary Signal Setup</h3>
+        <div class="formula-block">
+          <div class="formula-label">Marginal Benefit / Cost of Effort</div>
+          <div class="formula-body">EU′(a) = (γ<sup>H</sup> − γ<sup>L</sup>) b [2 − λ + 2γ(a)(λ−1)] − ka</div>
+          <div class="formula-note">MB(a) is linear in a · MC(a) = ka is a line through origin</div>
+        </div>
+        <div class="intercept-box">
+          <div class="int-label">Intercept of MB with horizontal axis</div>
+          <div class="int-formula">a₀ = (λ − 2 − 2γ<sup>L</sup>(λ−1)) / [2(γ<sup>H</sup>−γ<sup>L</sup>)(λ−1)]</div>
+        </div>
+      </div>
+
+      <div class="proposition-card warning">
+        <div class="prop-header">
+          <span class="prop-number">Proposition 6</span>
+          <span class="prop-tag">Implementation Failures</span>
+        </div>
+        <div class="prop-statement">
+          Effort level a ∈ (0,1) is implementable <strong>if and only if a₀ ≤ 0</strong>.
+          Implementation problems arise when γ<sup>L</sup> &lt; 1/2 and
+          λ &gt; 2(1−γ<sup>L</sup>)/(1−2γ<sup>L</sup>) &gt; 2.
+        </div>
+        <div class="prop-intuition">
+          <span class="pi-label">Mechanism:</span> A highly loss-averse agent has two possibly conflicting
+          objectives: (1) maximize intrinsic utility from effort, and (2) minimize the loss probability
+          γ(a)(1−γ(a)). With γ<sup>L</sup> &lt; 1/2, the loss probability is non-monotone in effort —
+          the agent's preferred strategy is to choose extreme actions (a = 0 or a = 1), making
+          interior actions impossible to implement with any finite bonus.
+        </div>
+      </div>
+
+      <div class="blind-eye-section">
+        <h3 class="subsection-title">The Remedy: "Turning a Blind Eye"</h3>
+        <div class="blind-eye-card">
+          <div class="be-icon">🙈</div>
+          <div class="be-content">
+            <p>The principal commits to <strong>stochastically ignoring the performance signal</strong>
+              with probability p ∈ [0,1) and paying the bonus regardless. The bonus is then paid with
+              overall probability:</p>
+            <div class="be-formula">γ̃(p, a) = p + (1−p)γ(a)</div>
+            <p>This transforms the effective performance measure, raising γ̃<sup>L</sup>(p) and
+              lowering the intercept a₀(p) — which is strictly decreasing in p and can be made
+              arbitrarily negative.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="proposition-card warning">
+        <div class="prop-header">
+          <span class="prop-number">Proposition 7</span>
+          <span class="prop-tag">Stochastic Contracts</span>
+        </div>
+        <div class="prop-statement">
+          With the option to commit to stochastic ignorance, <strong>any action a ∈ [0,1] is
+          implementable</strong>. Moreover, implementation costs are <strong>strictly decreasing in
+          p if and only if λ &gt; 2</strong>.
+        </div>
+        <div class="prop-intuition">
+          <span class="pi-label">Implication:</span> For sufficiently high loss aversion, the principal
+          <em>voluntarily discards information</em> — a result diametrically opposed to Holmström's
+          (1979) informativeness principle. Paying a bonus even on bad-signal realizations reduces the
+          agent's ex ante loss probability and thus his demanded compensation. This is one case where
+          loss aversion generates <em>more complex</em> contracts (randomization) than standard theory.
+        </div>
+      </div>
+
+      <div class="corollary-card">
+        <div class="cor-header">Corollary 1 — Blackwell's Theorem Fails</div>
+        <p>Let ζ = p·1 + (1−p)·γ be a garbled (less informative) version of γ.
+          The principal <strong>weakly prefers ζ over γ if and only if λ ≥ 2</strong>.</p>
+        <p>This directly violates the sufficiency part of Blackwell's theorem: a more informative
+          signal need not be preferred when the agent is strongly loss averse. The principal may
+          rationally choose to operate with <em>less information</em>.</p>
+      </div>
+
+      <div class="contrast-table">
+        <div class="contrast-header">Deterministic vs. Stochastic Optimal Contracts</div>
+        <div class="contrast-row">
+          <div class="contrast-label">Standard Risk Aversion</div>
+          <div class="contrast-value">Deterministic contract · More information always weakly preferred</div>
+        </div>
+        <div class="contrast-row alt">
+          <div class="contrast-label">Loss Aversion (λ ≤ 2)</div>
+          <div class="contrast-value">Deterministic binary bonus · Information still valued</div>
+        </div>
+        <div class="contrast-row highlight">
+          <div class="contrast-label">Strong Loss Aversion (λ &gt; 2)</div>
+          <div class="contrast-value">Stochastic contract optimal · Less information may be preferred</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── RELATED LITERATURE ────────────────────────────────── -->
+    <section class="section" id="literature">
+      <div class="section-header">
+        <div class="section-number">05</div>
+        <h2 class="section-title">Alternative Notions of<br/><em>Loss Aversion</em></h2>
+      </div>
+
+      <div class="lit-intro">
+        <p>The paper's results depend critically on the <strong>Kőszegi-Rabin notion of mixed
+          feelings</strong>: a single outcome can be perceived simultaneously as a gain (vs. some
+          possible outcomes) and a loss (vs. others). This distinguishes KR from earlier,
+          "no-mixed-feelings" frameworks.</p>
+      </div>
+
+      <div class="comparison-grid">
+        <div class="compare-card ref">
+          <div class="cc-header">
+            <span class="cc-author">Bell (1985) /<br/>Loomes-Sugden (1986) /<br/>Gul (1991)</span>
+            <span class="cc-tag">Forward-looking, no mixed feelings</span>
+          </div>
+          <p><strong>Reference point:</strong> Certainty equivalent or arithmetic mean of the wage
+            distribution — a single deterministic value.</p>
+          <p><strong>Consequence:</strong> Increasing wage differentiation between equally-likely signals
+            leaves the loss premium unchanged — the gains and losses exactly offset. Adding more wages
+            is (approximately) <em>free</em> from a loss-aversion standpoint.</p>
+          <div class="cc-formula">LP<sup>Bell</sup>(ε) = (2/9)(λ−1)(w₂₃ − w₁) &nbsp;[independent of ε]</div>
+          <div class="cc-result">→ Fully contingent contracts possible; no general rationale for binary schemes</div>
+        </div>
+
+        <div class="compare-card main-ref">
+          <div class="cc-header">
+            <span class="cc-author">Kőszegi &amp; Rabin<br/>(2006, 2007)</span>
+            <span class="cc-tag">This paper's framework</span>
+          </div>
+          <p><strong>Reference point:</strong> The full stochastic distribution of expected wages —
+            each possible wage is a reference point weighted by its probability.</p>
+          <p><strong>Consequence:</strong> Any increase in wage differentiation strictly increases the
+            loss premium. Earning w₂ in a {w₁, w₂, w₃} scheme feels worse than earning w₂ in a
+            {w₁, w₂=w₃} scheme, because the comparison to w₃ now generates an additional loss.</p>
+          <div class="cc-formula">LP<sup>KR</sup>(ε) = (2/9)(λ−1)(w₂₃ − w₁) + <strong>(2/9)(λ−1)ε</strong></div>
+          <div class="cc-result">→ Binary contracts strictly optimal; each extra wage tier costs the principal</div>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Related Literature — Incentive Design under Loss Aversion</h3>
+
+      <div class="lit-grid">
+        <div class="lit-item">
+          <div class="lit-authors">de Meza &amp; Webb (2007)</div>
+          <div class="lit-title">Incentive Design under Loss Aversion · JEEA</div>
+          <p>Apply Gul (1991) concept. Optimal contract: three-part scheme with performance-increasing
+            region, then flat at reference point, then increasing again. Rationalizes option-like CEO
+            compensation. <em>No general binary contract result.</em></p>
+        </div>
+        <div class="lit-item">
+          <div class="lit-authors">Iantchev (2009)</div>
+          <div class="lit-title">Risk or Loss Aversion? Evidence from Safelite</div>
+          <p>Market-determined reference point (Rayo-Becker). Optimal contract: dismissal region +
+            flat middle + performance-increasing top. Provides a rationale for common real-world
+            pay structures seen in Safelite panel data.</p>
+        </div>
+        <div class="lit-item">
+          <div class="lit-authors">Dittmann, Maug &amp; Spalt (forthcoming)</div>
+          <div class="lit-title">Sticks or Carrots? Optimal CEO Compensation · JF</div>
+          <p>Previous year's income as reference point. Loss aversion model outperforms equivalent
+            risk aversion model in explaining actual CEO pay contracts. Optimal structure resembles
+            Iantchev (2009) results.</p>
+        </div>
+        <div class="lit-item">
+          <div class="lit-authors">Daido &amp; Itoh (2007)</div>
+          <div class="lit-title">Pygmalion/Galatea Effects · Discussion Paper</div>
+          <p>Only other paper applying KR to principal-agent. Focuses on binary signals to explain
+            self-fulfilling prophecy. Cannot address contract form for richer signal spaces — this
+            paper fills that gap.</p>
+        </div>
+        <div class="lit-item">
+          <div class="lit-authors">Heidhues &amp; Kőszegi (2005, 2008)</div>
+          <div class="lit-title">Consumer Loss Aversion and Pricing · CEPR/AER</div>
+          <p>Same comparison effect drives price stickiness in monopoly (2005) and identical pricing
+            among nonidentical competitors (2008). Monopolist "lumps together" prices for the same
+            reason the principal here lumps together wages.</p>
+        </div>
+        <div class="lit-item">
+          <div class="lit-authors">Holmström (1979)</div>
+          <div class="lit-title">Moral Hazard and Observability · Bell JE</div>
+          <p>The benchmark this paper overturns. Under risk aversion, full contingency is optimal.
+            Informativeness principle holds. This paper shows both results fail under KR loss
+            aversion.</p>
+        </div>
+      </div>
+
+      <div class="common-thread">
+        <div class="ct-title">Common Thread Across Loss Aversion Models</div>
+        <p>All loss aversion approaches predict a <em>flat region</em> in the pay-performance
+          schedule (violating Holmström's informativeness principle). However, only the KR approach
+          with mixed feelings generates a <em>fully binary</em> optimal contract for rich signal
+          spaces. Earlier models still predict increasing pay at the top of the distribution.</p>
+      </div>
+    </section>
+
+    <!-- ── CONCLUSION ─────────────────────────────────────────── -->
+    <section class="section" id="conclusion">
+      <div class="section-header">
+        <div class="section-number">06</div>
+        <h2 class="section-title">Conclusion</h2>
+      </div>
+
+      <div class="conclusion-grid">
+        <div class="conclusion-main">
+          <h3>What This Paper Contributes</h3>
+          <p>By embedding expectation-based loss aversion (Kőszegi-Rabin) into a standard
+            principal-agent model with moral hazard and a rich, multi-signal performance measure,
+            the paper provides the <strong>first clean theoretical rationale for binary bonus
+            contracts</strong> that does not rely on risk neutrality, limited liability, or
+            restricted signal spaces.</p>
+          <p>The driving mechanism is the <em>endogenous complexity cost</em> of contracting: each
+            additional distinct wage level forces the agent to anticipate more comparisons between
+            possible outcomes, raising the loss premium he demands. The principal responds by
+            minimizing wage differentiation — converging to a binary scheme.</p>
+        </div>
+
+        <div class="findings-list">
+          <h3>Key Findings at a Glance</h3>
+          <ol class="findings-ol">
+            <li>
+              <strong>Binary contracts are optimal</strong> under loss aversion even with arbitrarily
+              rich signal spaces — a direct reversal of Holmström (1979).
+            </li>
+            <li>
+              <strong>Likelihood-ratio ordering</strong> determines the bonus threshold: bonus paid
+              iff performance exceeds a cutoff signal (the sales quota result).
+            </li>
+            <li>
+              <strong>Costs rise with λ</strong>, but higher loss aversion can allow lower-powered
+              incentives when the bonus probability exceeds 1/2.
+            </li>
+            <li>
+              <strong>High λ causes implementation failures</strong>: only extreme efforts are
+              incentive compatible. Remedy: stochastic ignorance of the signal.
+            </li>
+            <li>
+              <strong>Blackwell's theorem fails</strong> for strongly loss-averse agents: the principal
+              may prefer a less informative signal when λ ≥ 2.
+            </li>
+            <li>
+              <strong>Loss aversion can raise or lower contract complexity</strong>: it simplifies
+              (binary) for moderate λ, but complicates (randomization) for high λ.
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="limitations-section">
+        <h3 class="subsection-title">Open Questions &amp; Caveats</h3>
+        <div class="limitations-grid">
+          <div class="limit-item">
+            <div class="limit-icon">◇</div>
+            <div>
+              <strong>Diminishing sensitivity</strong> in the gain-loss function (the "S-shape" of
+              prospect theory) was excluded for tractability. Adding it introduces additional channels
+              that may strengthen binary contracts but also complicates incentive effects.
+            </div>
+          </div>
+          <div class="limit-item">
+            <div class="limit-icon">◇</div>
+            <div>
+              <strong>UPE vs. CPE</strong>: The paper uses CPE (choice-acclimating). Under UPE
+              (unacclimating), expectations are formed before the action choice. Expected utility has
+              the same form on the equilibrium path → binary contracts remain optimal under UPE as
+              well.
+            </div>
+          </div>
+          <div class="limit-item">
+            <div class="limit-icon">◇</div>
+            <div>
+              <strong>Reference point formation</strong> is still an understudied empirical question.
+              The results hinge on the mixed-feelings property unique to KR. Alternative expectation
+              formation processes remain an active research area.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="final-quote">
+        <p>"Loss aversion provides a theoretical rationale for bonus contracts, the wide application
+          of which is hard to reconcile with obvious drawbacks — such as seasonality effects — that
+          come along with this particular contractual form."</p>
+        <cite>— Herweg, Müller &amp; Weinschenk (2010, p. 2469)</cite>
+      </div>
+
+      <div class="refs-link">
+        <div class="refs-title">Selected References</div>
+        <div class="refs-grid">
+          <div class="ref-item">Holmström (1979) · <em>Bell Journal of Economics</em></div>
+          <div class="ref-item">Kőszegi &amp; Rabin (2006) · <em>Quarterly Journal of Economics</em></div>
+          <div class="ref-item">Kőszegi &amp; Rabin (2007) · <em>American Economic Review</em></div>
+          <div class="ref-item">Oyer (1998) · <em>Quarterly Journal of Economics</em></div>
+          <div class="ref-item">de Meza &amp; Webb (2007) · <em>JEEA</em></div>
+          <div class="ref-item">Salanié (2003) · <em>CESifo Economic Studies</em></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Progress bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
